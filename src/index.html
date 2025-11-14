@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./input.css" rel="stylesheet" type="text/css">
+    <script type="module" src="./index.js"></script>
+    <title>New Project</title>
+</head>
+<body 
+  x-data="{
+    openMenu: false,
+    isClosing: false,
+    closeMenu() {
+      const el = this.$refs.mobileNav;
+      if (!el) return;
+      this.isClosing = true;
+      el.classList.remove('fade-in-right');
+      el.classList.add('fade-out-right');
+      
+      setTimeout(() => {
+        this.openMenu = false;
+        this.isClosing = false;
+        el.classList.remove('fade-out-right');
+      }, 400); 
+    }
+  }" 
+  :style="openMenu ? 'overflow: hidden;' : 'overflow: visible;'"
+  @keydown.escape.window="closeMenu()"
+>
+    <header class="mx-auto max-w-[1200px] p-5 relative">
+        <h1 class="font-poppins text-5xl font-bold text-left md:text-7xl mb-2">Tejero</h1>
+        <h2 class="mb-2 font-semibold text-1xl">Our Barangay news update</h2>
+        <nav class="hidden md:block">
+            <ul class="flex flex-wrap gap-20">
+                <li class="bg-amber-300 p-1 font-semibold">Features</li>
+                <li class="p1 font-semibold">Lifestyle</li>
+                <li class="p1 font-semibold">Community</li>
+                <li class="p1 font-semibold">Project</li>
+                <li class="p1 font-semibold">People</li>
+                <li class="p1 font-semibold"><button class="cursor-pointer hover:bg-amber-300 p-1">Search</button>
+                    <input type="text" placeholder="...." class="border border-gray-300 rounded-md p-1"/>
+                </li>
+            </ul>
+        </nav>
+        <button 
+        class="md:hidden absolute top-5 right-5 z-50 p-2 rounded-md bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" 
+        @click="openMenu = true" 
+        :aria-expanded="openMenu" 
+        aria-controls="mobile-navigation" 
+        aria-label="Navigation Menu"
+      >
+            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 64 64">
+                <path d="M7 29v5l50 1v-7L7 29zM7 11v6h50v-6H7zM7 46v7l50-1v-5L7 46z"></path>
+            </svg>
+        </button>
+        
+    </header>
+    <div 
+    id="mobile-navigation" 
+    class="fixed top-0 right-0 w-3/4 h-full bg-white shadow-lg z-40 md:hidden transform transition-transform duration-300 ease-in-out" 
+    x-ref="mobileNav"
+    x-show="openMenu"
+    x-cloak
+    @click.outside="closeMenu()"
+    :class="{
+      'fade-in-right': openMenu && !isClosing,
+      'fade-out-right': isClosing
+    }"
+  >
+        <ul class="flex flex-wrap md:hidden gap-2 flex-col p-5">
+                <li class="bg-amber-300 p-1 font-semibold">Features</li>
+                <li class="p1 font-semibold">Lifestyle</li>
+                <li class="p1 font-semibold">Community</li>
+                <li class="p1 font-semibold">Project</li>
+                <li class="p1 font-semibold">People</li>
+                <li class="p1 font-semibold"><button class="cursor-pointer hover:bg-amber-300 p-1">Search</button>
+                    <input type="text" placeholder="...." class="border border-gray-300 rounded-md p-1"/>
+                </li>
+            </ul>
+        <button 
+      @click="closeMenu()" 
+      class="absolute top-5 right-5 z-50 p-2 rounded-md bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 md:hidden" 
+      :aria-expanded="openMenu" 
+      aria-controls="mobile-navigation" 
+      aria-label="Close Navigation Menu"
+    >
+            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="20" height="20" viewBox="0 0 50 50">
+                <path d="M 9.15625 6.3125 L 6.3125 9.15625 L 22.15625 25 L 6.21875 40.96875 L 9.03125 43.78125 L 25 27.84375 L 40.9375 43.78125 L 43.78125 40.9375 L 27.84375 25 L 43.6875 9.15625 L 40.84375 6.3125 L 25 22.15625 Z"></path>
+                </svg>
+        </button>
+    </div>
+    
+<div class="grid">
+  <main class="
+  grid grid-cols-1 md:
+  md:grid-cols-[800px_minmax(300px,1fr)] gap-8 mx-auto max-w-[1200px] p-5 ">
+    <!--MAIN CONTENT-->
+    <section class="grid grid-cols-1 gap-4">
+        <div class="w-auto 
+        h-100
+        mb-4 
+        p-4 
+        text-black-700 
+        bg-[url(/src/images/tejero.jpg)] 
+        bg-cover 
+        bg-center 
+        md:h-120 flex flex-col justify-end">
+            <div class="max-w-sm
+            md:max-w-md 
+            lg:max-w-lg
+            p-4
+            md:p-6
+            lg:p-8 
+            bg-white/5 
+            backdrop-blur-md 
+            border 
+            border-white/20 
+            rounded-xl 
+            shadow-lg">
+            <h2 class="text-sm md:text-2xl font-bold mb-2">Welcome to Tejero News</h2>
+            <p class="text-sm md:text-xl mb-2">Stay updated with the latest news and events happening in our barangay. From community projects to lifestyle tips, we've got you covered.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid">
+                <div class="p-4 border border-gray-300 rounded-lg shadow-sm">
+                    <img src="./images/thumb01.jpg" alt="Event Image" class="mb-2 rounded">
+                        <h3 class="text-lg font-semibold mb-1">Community Clean-Up Drive</h3>
+                        <p class="text-sm">Join us this weekend for a community clean-up drive to keep our barangay beautiful and safe.</p>
+                    </div>
+            </div>    
+            <div class="grid">
+                    <div class="p-4 border border-gray-300 rounded-lg shadow-sm">
+                        <img src="./images/thumb02.jpg" alt="Event Image" class="mb-2 rounded">
+                        <h3 class="text-lg font-semibold mb-1">Community Feastive</h3>
+                        <p class="text-sm">
+                            Celebrate with us at the annual Community Feastive, featuring local food, music, and fun activities for all ages.
+                        </p>
+                    </div>
+            </div> 
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="grid grid-cols-[80px_minmax(100px,1fr)] gap-3 items-start  max-w-md p-4 border border-gray-300 rounded-lg shadow-sm">
+            <!-- Thumbnail -->
+            <img src="./images/act01.jpg" alt="News Image" class="w-20 h-20 object-cover rounded-md">
+            <!-- Text Content -->
+            <div>
+                <span class="text-xs bg-yellow-400 text-black px-2 py-0.5 rounded font-semibold">Business</span>
+                <h3 class="text-sm font-bold mt-1">Small Businesses Surge</h3>
+                <p class="text-xs text-gray-300 leading-tight">against all expectations →</p>
+                <p class="text-[11px] text-gray-400 mt-1">April 30th | by Kent Brockman</p>
+            </div>
+            </div>
+            <div class="grid grid-cols-[80px_minmax(100px,1fr)] gap-3 items-start  max-w-md p-4 border border-gray-300 rounded-lg shadow-sm">
+            <!-- Thumbnail -->
+            <img src="./images/act02.jpg" alt="News Image" class="w-20 h-20 object-cover rounded-md">
+            <!-- Text Content -->
+            <div>
+                <span class="text-xs bg-yellow-400 text-black px-2 py-0.5 rounded font-semibold">Commnity</span>
+                <h3 class="text-sm font-bold mt-1">Drive up Cleaning</h3>
+                <p class="text-xs text-gray-300 leading-tight">against all expectations →</p>
+                <p class="text-[11px] text-gray-400 mt-1">April 30th</p>
+            </div>
+            </div>
+            <div class="grid grid-cols-[80px_minmax(100px,1fr)] gap-3 items-start  max-w-md p-4 border border-gray-300 rounded-lg shadow-sm">
+            <!-- Thumbnail -->
+            <img src="./images/act03.jpg" alt="News Image" class="w-20 h-20 object-cover rounded-md">
+            <!-- Text Content -->
+            <div>
+                <span class="text-xs bg-yellow-400 text-black px-2 py-0.5 rounded font-semibold">Community</span>
+                <h3 class="text-sm font-bold mt-1">Community Gathering</h3>
+                <p class="text-xs text-gray-300 leading-tight">against all expectations →</p>
+                <p class="text-[11px] text-gray-400 mt-1">April 30th | by Kent Brockman</p>
+            </div>
+            </div>
+            <div class="grid grid-cols-[80px_minmax(100px,1fr)] gap-3 items-start  max-w-md p-4 border border-gray-300 rounded-lg shadow-sm">
+            <!-- Thumbnail -->
+            <img src="./images/act04.jpg" alt="News Image" class="w-20 h-20 object-cover rounded-md">
+            <!-- Text Content -->
+            <div>
+                <span class="text-xs bg-yellow-400 text-black px-2 py-0.5 rounded font-semibold">Sports</span>
+                <h3 class="text-sm font-bold mt-1">SK and Official Event</h3>
+                <p class="text-xs text-gray-300 leading-tight">against all expectations →</p>
+                <p class="text-[11px] text-gray-400 mt-1">April 30th | by Kent Brockman</p>
+            </div>
+            </div>
+            <div class="grid grid-cols-[80px_minmax(100px,1fr)] gap-3 items-start  max-w-md p-4 border border-gray-300 rounded-lg shadow-sm">
+            <!-- Thumbnail -->
+            <img src="./images/act05.jpg" alt="News Image" class="w-20 h-20 object-cover rounded-md">
+            <!-- Text Content -->
+            <div>
+                <span class="text-xs bg-yellow-400 text-black px-2 py-0.5 rounded font-semibold">Meeting</span>
+                <h3 class="text-sm font-bold mt-1">Offical Meeting for the Community</h3>
+                <p class="text-xs text-gray-300 leading-tight">against all expectations →</p>
+                <p class="text-[11px] text-gray-400 mt-1">April 30th | by Kent Brockman</p>
+            </div>
+            </div>
+            <div class="grid grid-cols-[80px_minmax(100px,1fr)] gap-3 items-start  max-w-md p-4 border border-gray-300 rounded-lg shadow-sm">
+            <!-- Thumbnail -->
+            <img src="./images/act06.jpg" alt="News Image" class="w-20 h-20 object-cover rounded-md">
+            <!-- Text Content -->
+            <div>
+                <span class="text-xs bg-yellow-400 text-black px-2 py-0.5 rounded font-semibold">Community</span>
+                <h3 class="text-sm font-bold mt-1">TUPAD clean up drive</h3>
+                <p class="text-xs text-gray-300 leading-tight">against all expectations →</p>
+                <p class="text-[11px] text-gray-400 mt-1">April 30th | by Kent Brockman</p>
+            </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid">
+                <div class="p-4 border border-gray-300 rounded-lg shadow-sm">
+                    <img src="./images/thumb01.jpg" alt="Event Image" class="mb-2 rounded">
+                        <h3 class="text-lg font-semibold mb-1">Community Clean-Up Drive</h3>
+                        <p class="text-sm">Join us this weekend for a community clean-up drive to keep our barangay beautiful and safe.</p>
+                    </div>
+            </div>    
+            <div class="grid">
+                    <div class="p-4 border border-gray-300 rounded-lg shadow-sm">
+                        <img src="./images/thumb02.jpg" alt="Event Image" class="mb-2 rounded">
+                        <h3 class="text-lg font-semibold mb-1">Community Feastive</h3>
+                        <p class="text-sm">
+                            Celebrate with us at the annual Community Feastive, featuring local food, music, and fun activities for all ages.
+                        </p>
+                    </div>
+            </div>
+            <div class="grid">
+                    <div class="p-4 border border-gray-300 rounded-lg shadow-sm">
+                        <img src="./images/thumb02.jpg" alt="Event Image" class="mb-2 rounded">
+                        <h3 class="text-lg font-semibold mb-1">Senior Citizens Meeting</h3>
+                        <p class="text-sm">
+                            Join us for a special gathering of our senior citizens to share stories, wisdom, and enjoy each other's company.
+                        </p>
+                    </div>
+            </div> 
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid">
+                <div class="p-4 border border-gray-300 rounded-lg shadow-sm">
+                    <img src="./images/thumb01.jpg" alt="Event Image" class="mb-2 rounded">
+                        <h3 class="text-lg font-semibold mb-1">Community Clean-Up Drive</h3>
+                        <p class="text-sm">Join us this weekend for a community clean-up drive to keep our barangay beautiful and safe.</p>
+                    </div>
+            </div>    
+            <div class="grid">
+                    <div class="p-4 border border-gray-300 rounded-lg shadow-sm">
+                        <p class="text-sm mb-2">
+                           From morning greetings to community celebrations, the barangay is where life feels complete.
+                        </p>
+                        <ul class="flex flex-wrap gap-2">
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">People</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">System</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Pool</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Game</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Clean-Up</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Sumbong ng bayan</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Flood Problem</li>
+                        </ul>
+                    </div>
+            </div>
+        </div>
+    </section>
+    <!--SIDE CONTENT-->
+    <section class="grid gap-5 self-start">
+        <div class="">
+            <ul class="flex flex-wrap gap-5 justify-center">
+                <li><img src="./images/icons8-facebook-50.png" alt="Facebook Logo"/>Facebook</li>
+                <li><img src="./images/icons8-reddit-50.png" alt="Reddit Logo"/>Reddit</li>
+                <li><img src="./images/icons8-youtube-50.png" alt="youtube logo">Youtube</li>
+            </ul>
+        </div>
+        <div>
+            <div class="flex flex-wrap gap-3 justify-center m-3 bg-gray-100 p-2 rounded-lg">
+                <button class="p-1 hover:bg-sky-700 cursor-pointer font-semibold">Cleaner</button>
+                <button class="p-1 font-semibold">Garbage Sched</button>
+                <button class="p-1 font-semibold">Official</button>
+            </div>
+            <ul class="space-y-4">
+             <!-- Item 1 -->
+            <li class="flex gap-4">
+                <img src="./images/act01.jpg" class="w-16 h-16 object-cover" alt="">
+                <div>
+                <p class="font-semibold">Villagonzalo 1</p>
+                <p class="text-sm text-gray-700">done about 3 hours ago</p>
+                <p class="text-xs text-gray-500 mt-1">34,525 views</p>
+                </div>
+            </li>
+
+            <!-- Item 2 -->
+            <li class="flex gap-4">
+                <img src="./images/act02.jpg" class="w-16 h-16 object-cover" alt="">
+                <div>
+                <p class="font-semibold">Riverside</p>
+                <p class="text-sm text-gray-700">In-depth review</p>
+                <p class="text-xs text-gray-500 mt-1">31,642 views</p>
+                </div>
+            </li>
+
+            <!-- Item 3 -->
+            <li class="flex gap-4">
+                <img src="./images/act03.jpg" class="w-16 h-16 object-cover" alt="">
+                <div>
+                <p class="font-semibold">Villagonzalo 2</p>
+                <p class="text-sm text-gray-700">In-depth review</p>
+                <p class="text-xs text-gray-500 mt-1">29,821 views</p>
+                </div>
+            </li>
+
+            <!-- Item 4 -->
+            <li class="flex gap-4">
+                <img src="./images/act04.jpg" class="w-16 h-16 object-cover" alt="">
+                <div>
+                <p class="font-semibold">Sagrada</p>
+                <p class="text-sm text-gray-700">done about 1 hour ago</p>
+                <p class="text-xs text-gray-500 mt-1">18,419 views</p>
+                </div>
+            </li>
+
+            <!-- Item 5 -->
+            <li class="flex gap-4">
+                <img src="./images/act05.jpg" class="w-16 h-16 object-cover" alt="">
+                <div>
+                <p class="font-semibold">Meeting with the leaders</p>
+                <p class="text-sm text-gray-700">Ongoing road block cleaning</p>
+                <p class="text-xs text-gray-500 mt-1">13,075 views</p>
+                </div>
+            </li>
+            </ul>
+        </div>
+        <div>
+            <div class="bg-gray-100 rounded-lg">
+                <h3 class="block text-lg font-semibold  bg-yellow-400 px-3 py-1">Video Talk</h3>
+                <div class="relative">
+                <img src="./images/act06.jpg" alt="Advertisement" class="w-full">
+                <div class="">
+                <p class="bg-white/2 
+            backdrop-blur-md 
+            border
+            m-2 
+            border-white/2 
+            shadow-lg not-last:text-sm mb-2 p-3 text-white absolute bottom-0 left-0">Get the latest news and updates delivered straight to your community.</p>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+  </main>
+  <footer class="grid grid-cols-1 col-span-full mt-8 p-10 gap-5 bg-colgray-200 text-center md:grid-cols-4 text-amber-50">
+    <div class="grid gap-2">
+        <h1 class="text-5xl text-left md:text-7xl">Tejero</h1>
+        <div class="">
+            <ul class="flex flex-wrap gap-5 justify-center">
+                <li><img src="./images/icons8-facebook-50.png" alt="Facebook Logo"/>Facebook</li>
+                <li><img src="./images/icons8-reddit-50.png" alt="Reddit Logo"/>Reddit</li>
+                <li><img src="./images/icons8-youtube-50.png" alt="youtube logo">Youtube</li>
+            </ul>
+        </div>
+        <p class="">© 2024 Tejero News. All rights reserved.</p>
+        <p class="text-justify">Tejero, a barangay in Cebu City, was formerly known as Villa Gonzalo and got its current name from the Spanish word for a tile factory ("tejera") due to its abundant clay soil. It has a significant history, as it was the site of the former Cebu Provincial Jail, which is now the Museo Sugbo</p>
+    </div>
+    <div class="">
+        <h2 class="text-3xl md:text-2xl">About Us</h2>
+        <p class="text-justify">Tejero News is dedicated to bringing you the latest updates and stories from our vibrant barangay community. Our mission is to inform, engage, and connect residents through quality journalism and community-driven content.</p>
+    </div>
+    <div class="">
+        <h2 class="font-bold text-2xl mb-2">Tags</h2>
+        <ul class="flex flex-wrap gap-2">
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">People</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">System</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Pool</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Game</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Clean-Up</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Sumbong ng bayan</li>
+                            <li class="bg-yellow-400 text-white px-3 py-1 rounded text-sm font-semibold">Flood Problem</li>
+                        </ul>
+    </div>
+    <div class="">
+        <h2 class="font-bold text-2xl mb-2">Gallery</h2>
+        <ul class="grid grid-cols-2 justify-center gap-2">
+            <li class="justify-items-center"><img class="w-16 h-16 object-cover" src="./images/act01.jpg"/></li>
+            <li class="justify-items-center"><img class="w-16 h-16 object-cover" src="./images/act02.jpg"/></li>
+            <li class="justify-items-center"><img class="w-16 h-16 object-cover" src="./images/act03.jpg"/></li>
+            <li class="justify-items-center"><img class="w-16 h-16 object-cover" src="./images/act04.jpg"/></li>
+        </ul>
+    </div>
+    <div class="col-span-full text-center mt-4">
+        <p>all rights reserved.</p>
+        <p>Tejero News © 2024</p>
+    </div>
+  </footer>
+  </div>
+</body>
+</html>

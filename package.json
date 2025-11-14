@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.17",
+    "@tailwindcss/postcss": "^4.1.17",
+    "alpinejs": "^3.15.1"
+  },
+  "name": "new-project",
+  "version": "1.0.0",
+  "description": "",
+  "default": "index.js",
+  "devDependencies": {
+    "autoprefixer": "^10.4.22",
+    "parcel": "^2.16.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.17"
+  },
+  "scripts": {
+    "start": "parcel src/index.html",
+    "build": "parcel build src/index.html --public-url ./"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "defaultextensions": "tailwind.config.js"
+}
